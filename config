@@ -1,0 +1,99 @@
+# ~/.config/ghostty/config
+# ─────────────────────────────────────────────────────────────────────────────
+# Ghostty config for a "Claude Code + Neovim review" workflow.
+#
+# WHERE THIS FILE GOES (macOS):  ~/.config/ghostty/config
+#   (Ghostty also reads ~/Library/Application Support/com.mitchellh.ghostty/config)
+#   The file must be named exactly "config" (no extension).
+# APPLY CHANGES:  press Cmd+Shift+, to reload, or just restart Ghostty.
+# SEE EVERYTHING:  `ghostty +show-config --default --docs | less`
+# LIST THEMES:     `ghostty +list-themes`
+#
+# IMPORTANT: Ghostty comments must be on their OWN line (start with #).
+#            A "#" after a value does NOT work — the whole line is the value,
+#            so a trailing comment makes the setting invalid.
+# ─────────────────────────────────────────────────────────────────────────────
+
+
+# ── Look & feel ──────────────────────────────────────────────────────────────
+
+# A "Nerd Font" ships the little file-type icons that Neovim's file explorer and
+# fuzzy finder draw. Install one first:
+#   brew install --cask font-jetbrains-mono-nerd-font
+# If you skip it, icons show as small boxes (harmless) — just comment this line.
+font-family = "JetBrainsMono Nerd Font"
+font-size = 10
+
+# Built-in colour theme (matches Neovim's default tokyonight nicely).
+# Don't like it? Run `ghostty +list-themes` and pick another.
+# theme = Alabaster
+
+# A little breathing room around the text and a solid block cursor.
+window-padding-x = 8
+window-padding-y = 6
+mouse-hide-while-typing = true
+
+# Plenty of scrollback for reading long Claude output and logs.
+scrollback-limit = 200000000
+
+# Optional: make the macOS Option key behave as Alt (some Neovim mappings use
+# Alt). Leave commented unless a plugin asks for it — it changes how you type
+# characters like © and é.
+# macos-option-as-alt = true
+
+macos-icon = custom-style
+macos-icon-ghost-color = #24CB19
+macos-icon-screen-color = #065600
+
+
+# ── Your target layout ───────────────────────────────────────────────────────
+#
+#   ┌────────────────┬────────────────┐
+#   │                │   Neovim       │   top-right: browse / diff / edit
+#   │  Claude Code   ├────────────────┤
+#   │   (left)       │   Terminal     │   bottom-right: git + ls / cd
+#   └────────────────┴────────────────┘
+#
+# You build this once per session with the split keys below. The exact 4-step
+# sequence is in README.md ("The daily loop").
+
+
+# ── Splits: CREATE a pane ────────────────────────────────────────────────────
+# cmd+d = split focused pane into left | right
+# cmd+shift+d = split focused pane into top / bottom
+keybind = cmd+d=new_split:right
+keybind = cmd+shift+d=new_split:down
+
+
+# ── Splits: MOVE between panes (Cmd+Option + h/j/k/l) ────────────────────────
+# h=left  j=down  k=up  l=right  — the vim direction keys.
+#
+# Mental model — two different modifiers, so they never collide:
+#   Ctrl + h/j/k/l     → move between *Neovim's* internal windows (kickstart)
+#   Cmd+Opt + h/j/k/l  → move between *Ghostty's* panes (set here)
+# Practising hjkl here is also vim practice.
+keybind = cmd+opt+h=goto_split:left
+keybind = cmd+opt+j=goto_split:down
+keybind = cmd+opt+k=goto_split:up
+keybind = cmd+opt+l=goto_split:right
+
+
+# ── Splits: RESIZE and ZOOM ──────────────────────────────────────────────────
+# cmd+ctrl + h/j/k/l = grow/shrink the focused pane by 40px in that direction
+keybind = cmd+ctrl+h=resize_split:left,40
+keybind = cmd+ctrl+j=resize_split:down,40
+keybind = cmd+ctrl+k=resize_split:up,40
+keybind = cmd+ctrl+l=resize_split:right,40
+# cmd+opt+e = reset all panes to equal size
+keybind = cmd+opt+e=equalize_splits
+# cmd+enter = temporarily maximise the focused pane (press again to restore)
+keybind = cmd+enter=toggle_split_zoom
+
+
+# ── Quality of life ──────────────────────────────────────────────────────────
+# cmd+shift+, = re-read this file without restarting
+keybind = cmd+shift+comma=reload_config
+
+shell-integration-features = no-title
+window-subtitle = working-directory
+split-inherit-working-directory = true
